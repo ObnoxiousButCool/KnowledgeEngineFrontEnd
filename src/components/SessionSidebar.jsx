@@ -119,7 +119,7 @@ export default function SessionSidebar({
                 <button
                     onClick={onLogout}
                     id="logout-button"
-                    className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-muted hover:text-red-400 hover:bg-red-400/5 transition-colors text-sm"
+                    className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-muted hover:text-danger hover:bg-danger/10 transition-colors text-sm"
                 >
                     <svg
                         className="w-4 h-4"

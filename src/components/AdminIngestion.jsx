@@ -134,7 +134,7 @@ export default function AdminIngestion({ onToast }) {
             {result && (
                 <div className={`mt-4 px-4 py-3 rounded-lg border text-sm ${result.ok
                     ? 'bg-success/5 border-success/30 text-success'
-                    : 'bg-red-500/5 border-red-500/30 text-red-400'
+                    : 'bg-danger/10 border-danger/30 text-danger'
                     }`}>
                     {result.message}
                 </div>

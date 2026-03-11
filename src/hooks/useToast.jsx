@@ -59,10 +59,10 @@ export function ToastContainer({ toasts, dismiss }) {
             flex items-start gap-3 px-4 py-3 rounded-lg border shadow-xl
             text-sm font-sans max-w-sm animate-fade-in
             ${t.type === 'error'
-                            ? 'bg-[#1a1d27] border-red-500/40 text-red-300'
+                            ? 'bg-surface border-danger/40 text-danger'
                             : t.type === 'success'
-                                ? 'bg-[#1a1d27] border-success/40 text-success'
-                                : 'bg-[#1a1d27] border-accent/40 text-accent'
+                                ? 'bg-surface border-success/40 text-success'
+                                : 'bg-surface border-accent/40 text-accent'
                         }
           `}
                     role="alert"

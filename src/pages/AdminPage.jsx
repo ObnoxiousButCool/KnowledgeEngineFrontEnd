@@ -76,7 +76,7 @@ export default function AdminPage() {
                     <button
                         onClick={handleLogout}
                         id="admin-logout-button"
-                        className="flex items-center gap-1.5 text-muted hover:text-red-400 text-sm transition-colors px-3 py-1.5 rounded-lg hover:bg-red-400/5"
+                        className="flex items-center gap-1.5 text-muted hover:text-danger text-sm transition-colors px-3 py-1.5 rounded-lg hover:bg-danger/10"
                     >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
@@ -129,7 +129,7 @@ export default function AdminPage() {
                                             <span className={`text-xs px-2 py-0.5 rounded-full border font-mono ${job.status === 'completed'
                                                 ? 'border-success/30 text-success bg-success/5'
                                                 : job.status === 'failed'
-                                                    ? 'border-red-500/30 text-red-400 bg-red-500/5'
+                                                    ? 'border-danger/30 text-danger bg-danger/10'
                                                     : 'border-accent/30 text-accent bg-accent/5'
                                                 }`}>
                                                 {job.status}

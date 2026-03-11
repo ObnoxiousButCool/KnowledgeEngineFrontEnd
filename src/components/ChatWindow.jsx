@@ -102,7 +102,7 @@ export default function ChatWindow({
                             <span className="font-mono truncate max-w-[200px]">{uploadedDoc.filename}</span>
                             <button
                                 onClick={onRemoveDoc}
-                                className="text-muted hover:text-red-400 transition-colors ml-1"
+                                className="text-muted hover:text-danger transition-colors ml-1"
                                 aria-label="Remove document"
                             >
                                 ✕
