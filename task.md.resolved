@@ -1,0 +1,36 @@
+# Knowledge Engine Frontend — Task Checklist
+
+## Phase 1: Project Setup
+- [ ] Create project with Vite + React
+- [ ] Install dependencies (React Router, Tailwind, react-markdown)
+- [ ] Configure tailwind.config.js and postcss
+- [ ] Update index.html with Google Fonts
+
+## Phase 2: Core Files
+- [ ] src/api.js — all backend API functions
+- [ ] src/context/AuthContext.jsx — global auth state
+- [ ] src/hooks/useToast.js — toast notification hook
+
+## Phase 3: Shared Components
+- [ ] src/components/ProtectedRoute.jsx
+- [ ] src/components/ContextSelector.jsx
+- [ ] src/components/MessageBubble.jsx
+- [ ] src/components/ChatWindow.jsx
+- [ ] src/components/SessionSidebar.jsx
+- [ ] src/components/UploadButton.jsx
+- [ ] src/components/AdminIngestion.jsx
+
+## Phase 4: Pages
+- [ ] src/pages/LoginPage.jsx
+- [ ] src/pages/ChatPage.jsx
+- [ ] src/pages/AdminPage.jsx
+
+## Phase 5: App Shell
+- [ ] src/App.jsx — routing setup
+- [ ] src/main.jsx — entry point
+
+## Phase 6: Verification
+- [ ] Confirm all imports resolve
+- [ ] Check SSE streaming logic
+- [ ] Verify routing and auth flow
+- [ ] Review UI for all 6 "Definition of Done" scenarios
