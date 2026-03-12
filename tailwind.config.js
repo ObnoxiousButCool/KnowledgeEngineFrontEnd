@@ -7,37 +7,31 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Technossus Digital Solutions Studio UI palette
-        bg: '#ffffff',    // White content area
-        surface: '#ffffff',
-        elevated: '#f8f9fa',
-        border: '#e0e0e0',    // Light grey for flat dividers
-        sidebar: '#1e2d4a',    // Deep navy sidebar
-        'sidebar-text': '#cdd8e8',    // Muted cool-grey
-        header: '#4a5e7a',    // Steel-blue table headers
-        // Brand/Action
-        accent: '#3a8fd1',    // Action icons
-        'accent-dim': '#e8f4fd',
-        // Text
-        primary: '#333333',
-        secondary: '#555555',
-        muted: '#757575',
-        // Status
-        success: '#4caf7d',    // Green export icons
-        danger: '#dc3545',
-        warning: '#ffc107',
+        // Digital Solutions Studio - Knowledge Engine UI palette
+        primary: {
+          blue: '#3b82b6',
+          hover: '#2f6e9c',
+        },
+        sidebar: {
+          blue: '#23395d',
+          hover: 'rgba(255,255,255,0.08)',
+          active: 'rgba(255,255,255,0.15)',
+        },
+        background: '#f5f7fb',
+        card: '#ffffff',
+        text: {
+          primary: '#2b2b2b',
+          secondary: '#6b7280',
+        },
+        border: '#e5e7eb',
       },
       fontFamily: {
-        display: ['Roboto', 'sans-serif'],
-        sans: ['Roboto', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
-      },
-      fontSize: {
-        '2xs': ['0.65rem', { lineHeight: '1rem' }],
+        sans: ['"Open Sans"', 'sans-serif'],
       },
       boxShadow: {
-        'inset-border': 'none',
-        'soft-glow': 'none',
+        'soft': '0 1px 3px rgba(0,0,0,0.08)',
+        'card': '0 2px 8px rgba(0,0,0,0.05)',
+        'dialog': '0 8px 30px rgba(0,0,0,0.2)',
       },
       animation: {
         'fade-in': 'fadeIn 0.2s ease-out',

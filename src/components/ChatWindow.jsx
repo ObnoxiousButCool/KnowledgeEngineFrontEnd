@@ -12,12 +12,12 @@ function MessageSkeleton() {
                 <div key={i} className={`flex ${i % 2 === 0 ? 'justify-start' : 'justify-end'} mb-4`}>
                     <div className={`space-y-2 ${i % 2 === 0 ? 'max-w-[70%]' : 'max-w-[50%]'}`}>
                         <div
-                            className="h-4 bg-surface rounded-none animate-pulse"
+                            className="h-4 bg-white rounded animate-pulse"
                             style={{ width: `${w}%` }}
                         />
-                        <div className="h-4 bg-surface rounded-none animate-pulse" style={{ width: '90%' }} />
+                        <div className="h-4 bg-white rounded animate-pulse" style={{ width: '90%' }} />
                         <div
-                            className="h-4 bg-surface rounded-none animate-pulse"
+                            className="h-4 bg-white rounded animate-pulse"
                             style={{ width: `${w - 15}%` }}
                         />
                     </div>
@@ -78,13 +78,13 @@ export default function ChatWindow({
                     <MessageSkeleton />
                 ) : messages.length === 0 ? (
                     <div className="flex flex-col items-center justify-center h-full text-center">
-                        <div className="w-12 h-12 rounded-none bg-surface border border-border flex items-center justify-center mb-4">
-                            <svg className="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div className="w-12 h-12 rounded bg-primary-blue/10 border border-primary-blue/30 flex items-center justify-center mb-4">
+                            <svg className="w-6 h-6 text-primary-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                             </svg>
                         </div>
-                        <p className="text-primary text-sm font-medium">Ready for your query</p>
-                        <p className="text-muted text-xs mt-1">Ask a compliance question for the selected state context</p>
+                        <p className="text-text-primary text-base font-semibold">Ready for your query</p>
+                        <p className="text-text-secondary text-sm mt-1">Ask a compliance question for the selected state context</p>
                     </div>
                 ) : (
                     messages.map((msg) => <MessageBubble key={msg.id} message={msg} />)
@@ -93,16 +93,16 @@ export default function ChatWindow({
             </div>
 
             {/* Input bar */}
-            <div className="border-t border-border px-6 py-4 bg-bg flex-shrink-0">
+            <div className="border-t border-border px-6 py-4 bg-background flex-shrink-0">
                 {/* Uploaded doc chip */}
                 {uploadedDoc && (
                     <div className="flex items-center gap-2 mb-3">
-                        <div className="flex items-center gap-2 bg-surface border border-border rounded-none px-3 py-1 text-xs text-primary">
+                        <div className="flex items-center gap-2 bg-white shadow-soft border border-border rounded px-3 py-1.5 text-xs text-text-primary">
                             <span className="text-base">📄</span>
-                            <span className="font-mono truncate max-w-[200px]">{uploadedDoc.filename}</span>
+                            <span className="font-sans truncate max-w-[200px]">{uploadedDoc.filename}</span>
                             <button
                                 onClick={onRemoveDoc}
-                                className="text-muted hover:text-danger transition-colors ml-1"
+                                className="text-text-secondary hover:text-red-500 transition-colors ml-1"
                                 aria-label="Remove document"
                             >
                                 ✕
@@ -121,13 +121,13 @@ export default function ChatWindow({
                         disabled={isStreaming || disabled}
                         placeholder={disabled ? 'Select a context to start…' : 'Ask a compliance question…'}
                         rows={1}
-                        className="flex-1 bg-surface border border-border rounded-none px-4 py-3 text-sm text-primary placeholder-muted focus:outline-none focus:border-accent resize-none min-h-[46px] max-h-[120px] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                        className="flex-1 input resize-none min-h-[46px] max-h-[120px] disabled:opacity-50 disabled:cursor-not-allowed"
                     />
                     <button
                         onClick={handleSend}
                         disabled={isStreaming || disabled || !input.trim()}
                         id="chat-send-button"
-                        className="flex-shrink-0 w-11 h-11 rounded-none bg-accent text-white flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed hover:bg-accent/90 transition-colors"
+                        className="flex-shrink-0 w-11 h-11 rounded bg-primary-blue text-white flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed hover:bg-primary-hover transition-colors"
                         aria-label="Send message"
                     >
                         {isStreaming ? (
@@ -142,8 +142,8 @@ export default function ChatWindow({
                         )}
                     </button>
                 </div>
-                <p className="text-[11px] text-muted mt-2">
-                    Press <kbd className="font-mono bg-surface border border-border px-1 py-0.5 rounded-none text-[10px]">Enter</kbd> to send, <kbd className="font-mono bg-surface border border-border px-1 py-0.5 rounded-none text-[10px]">Shift+Enter</kbd> for newline
+                <p className="text-[11px] text-text-secondary mt-2">
+                    Press <kbd className="font-sans bg-white border border-border px-1 py-0.5 rounded text-[10px]">Enter</kbd> to send, <kbd className="font-sans bg-white border border-border px-1 py-0.5 rounded text-[10px]">Shift+Enter</kbd> for newline
                 </p>
             </div>
         </div>

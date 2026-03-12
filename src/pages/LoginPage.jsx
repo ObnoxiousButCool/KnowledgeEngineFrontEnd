@@ -34,24 +34,24 @@ export default function LoginPage() {
     }
 
     return (
-        <div className="min-h-screen bg-bg flex items-center justify-center px-4">
-            <div className="w-full max-w-sm animate-fade-in">
+        <div className="min-h-screen bg-background flex items-center justify-center px-4">
+            <div className="w-full max-w-[420px] animate-fade-in">
                 {/* Brand */}
                 <div className="flex flex-col items-center mb-10">
-                    <div className="w-12 h-12 rounded-none bg-accent/10 border border-accent/30 flex items-center justify-center mb-4">
-                        <span className="text-accent text-lg font-bold font-mono">KE</span>
+                    <div className="w-12 h-12 rounded bg-primary-blue/10 border border-primary-blue/30 flex items-center justify-center mb-4">
+                        <span className="text-primary-blue text-lg font-bold font-sans">KE</span>
                     </div>
-                    <h1 className="text-primary text-xl font-semibold font-sora">Knowledge Engine</h1>
-                    <p className="text-muted text-sm mt-1">Legal Compliance AI</p>
+                    <h1 className="text-text-primary text-xl font-semibold">Knowledge Engine</h1>
+                    <p className="text-text-secondary text-sm mt-1">Legal Compliance AI</p>
                 </div>
 
                 {/* Card */}
-                <div className="bg-surface border border-border rounded-none p-8 shadow-none">
-                    <h2 className="text-primary text-base font-semibold mb-6">Sign in to your account</h2>
+                <div className="card">
+                    <h2 className="text-text-primary text-base font-semibold mb-6">Sign in to your account</h2>
 
                     <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
                         <div>
-                            <label htmlFor="email" className="block text-xs text-muted font-mono uppercase tracking-wide mb-1.5">
+                            <label htmlFor="email" className="block text-xs text-text-secondary font-semibold uppercase tracking-wide mb-1.5">
                                 Email address
                             </label>
                             <input
@@ -62,12 +62,12 @@ export default function LoginPage() {
                                 placeholder="you@example.com"
                                 autoComplete="email"
                                 required
-                                className="w-full bg-bg border border-border rounded-none px-3 py-2.5 text-sm text-primary placeholder-muted focus:outline-none focus:border-accent transition-colors"
+                                className="input w-full"
                             />
                         </div>
 
                         <div>
-                            <label htmlFor="password" className="block text-xs text-muted font-mono uppercase tracking-wide mb-1.5">
+                            <label htmlFor="password" className="block text-xs text-text-secondary font-semibold uppercase tracking-wide mb-1.5">
                                 Password
                             </label>
                             <input
@@ -78,12 +78,12 @@ export default function LoginPage() {
                                 placeholder="••••••••"
                                 autoComplete="current-password"
                                 required
-                                className="w-full bg-bg border border-border rounded-none px-3 py-2.5 text-sm text-primary placeholder-muted focus:outline-none focus:border-accent transition-colors"
+                                className="input w-full"
                             />
                         </div>
 
                         {error && (
-                            <div className="px-3 py-2.5 rounded-none bg-danger/10 border border-danger/30 text-danger text-sm">
+                            <div className="px-3 py-2.5 rounded bg-red-100 border border-red-300 text-red-600 text-sm">
                                 {error}
                             </div>
                         )}
@@ -92,7 +92,7 @@ export default function LoginPage() {
                             type="submit"
                             id="login-button"
                             disabled={loading}
-                            className="w-full py-2.5 mt-1 rounded-none bg-accent text-white text-sm font-medium hover:bg-accent/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+                            className="btn-primary w-full mt-1 flex items-center justify-center gap-2"
                         >
                             {loading ? (
                                 <>
@@ -109,7 +109,7 @@ export default function LoginPage() {
                     </form>
                 </div>
 
-                <p className="text-muted text-xs text-center mt-6">
+                <p className="text-text-secondary text-xs text-center mt-6">
                     Contact your administrator for access credentials.
                 </p>
             </div>

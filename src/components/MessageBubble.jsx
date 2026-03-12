@@ -7,7 +7,7 @@ export default function MessageBubble({ message }) {
         return (
             <div className="flex items-center gap-3 my-4">
                 <div className="flex-1 h-px bg-border" />
-                <span className="text-muted text-xs font-mono whitespace-nowrap px-2">
+                <span className="text-text-secondary text-xs font-sans whitespace-nowrap px-2">
                     {message.content}
                 </span>
                 <div className="flex-1 h-px bg-border" />
@@ -19,11 +19,11 @@ export default function MessageBubble({ message }) {
         return (
             <div className="flex justify-end mb-4">
                 <div className="max-w-[70%]">
-                    <div className="bg-accent/15 border border-accent/25 text-primary rounded-2xl rounded-tr-sm px-4 py-3 text-sm leading-relaxed">
+                    <div className="chat-bubble-user">
                         {message.content}
                     </div>
                     {message.timestamp && (
-                        <p className="text-[11px] text-muted mt-1 text-right font-mono">
+                        <p className="text-[11px] text-text-secondary mt-1 text-right font-sans">
                             {formatTime(message.timestamp)}
                         </p>
                     )}
@@ -37,13 +37,13 @@ export default function MessageBubble({ message }) {
         <div className="flex justify-start mb-4">
             <div className="max-w-[80%]">
                 <div className="flex items-center gap-2 mb-1.5">
-                    <div className="w-5 h-5 rounded-full bg-accent/20 border border-accent/40 flex items-center justify-center flex-shrink-0">
-                        <span className="text-accent text-[9px] font-bold">KE</span>
+                    <div className="w-5 h-5 rounded-full bg-primary-blue/15 border border-primary-blue/30 flex items-center justify-center flex-shrink-0">
+                        <span className="text-primary-blue text-[9px] font-bold font-sans">KE</span>
                     </div>
-                    <span className="text-muted text-[11px] font-mono">Knowledge Engine</span>
+                    <span className="text-text-secondary text-[11px] font-sans">Knowledge Engine</span>
                 </div>
-                <div className="bg-surface border border-border rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-primary">
-                    <div className="prose prose-invert prose-sm max-w-none">
+                <div className="chat-bubble-ai">
+                    <div className="prose prose-sm max-w-none text-text-primary">
                         <ReactMarkdown
                             remarkPlugins={[remarkGfm]}
                             components={{
@@ -52,7 +52,7 @@ export default function MessageBubble({ message }) {
                                     if (inline) {
                                         return (
                                             <code
-                                                className="font-mono text-xs bg-bg px-1.5 py-0.5 rounded text-accent"
+                                                className="font-sans text-xs bg-background px-1.5 py-0.5 rounded text-primary-blue"
                                                 {...props}
                                             >
                                                 {children}
@@ -60,8 +60,8 @@ export default function MessageBubble({ message }) {
                                         )
                                     }
                                     return (
-                                        <pre className="bg-bg rounded-lg p-3 overflow-x-auto border border-border">
-                                            <code className="font-mono text-xs text-primary" {...props}>
+                                        <pre className="bg-background rounded-lg p-3 overflow-x-auto border border-border">
+                                            <code className="font-sans text-xs text-text-primary" {...props}>
                                                 {children}
                                             </code>
                                         </pre>
@@ -69,31 +69,31 @@ export default function MessageBubble({ message }) {
                                 },
                                 // Style blockquotes (useful for citations)
                                 blockquote: ({ children }) => (
-                                    <blockquote className="border-l-2 border-accent pl-3 text-muted italic">
+                                    <blockquote className="border-l-2 border-primary-blue pl-3 text-text-secondary italic">
                                         {children}
                                     </blockquote>
                                 ),
                                 // Headings
-                                h1: ({ children }) => <h1 className="text-primary font-semibold text-base mt-3 mb-1">{children}</h1>,
-                                h2: ({ children }) => <h2 className="text-primary font-semibold text-sm mt-3 mb-1">{children}</h2>,
-                                h3: ({ children }) => <h3 className="text-primary font-medium text-sm mt-2 mb-1">{children}</h3>,
+                                h1: ({ children }) => <h1 className="text-text-primary font-semibold text-base mt-3 mb-1">{children}</h1>,
+                                h2: ({ children }) => <h2 className="text-text-primary font-semibold text-sm mt-3 mb-1">{children}</h2>,
+                                h3: ({ children }) => <h3 className="text-text-primary font-medium text-sm mt-2 mb-1">{children}</h3>,
                                 // Lists
-                                ul: ({ children }) => <ul className="list-disc list-inside space-y-0.5 text-primary">{children}</ul>,
-                                ol: ({ children }) => <ol className="list-decimal list-inside space-y-0.5 text-primary">{children}</ol>,
-                                li: ({ children }) => <li className="text-primary text-sm">{children}</li>,
+                                ul: ({ children }) => <ul className="list-disc list-inside space-y-0.5 text-text-primary">{children}</ul>,
+                                ol: ({ children }) => <ol className="list-decimal list-inside space-y-0.5 text-text-primary">{children}</ol>,
+                                li: ({ children }) => <li className="text-text-primary text-sm">{children}</li>,
                                 // Paragraphs
-                                p: ({ children }) => <p className="text-primary leading-relaxed mb-2 last:mb-0">{children}</p>,
+                                p: ({ children }) => <p className="text-text-primary leading-relaxed mb-2 last:mb-0">{children}</p>,
                             }}
                         >
                             {message.content}
                         </ReactMarkdown>
                     </div>
                     {message.streaming && (
-                        <span className="inline-block w-2 h-4 bg-accent ml-0.5 animate-pulse rounded-sm" />
+                        <span className="inline-block w-2 h-4 bg-primary-blue ml-0.5 animate-pulse rounded-sm" />
                     )}
                 </div>
                 {message.timestamp && !message.streaming && (
-                    <p className="text-[11px] text-muted mt-1 ml-1 font-mono">
+                    <p className="text-[11px] text-text-secondary mt-1 ml-1 font-sans">
                         {formatTime(message.timestamp)}
                     </p>
                 )}

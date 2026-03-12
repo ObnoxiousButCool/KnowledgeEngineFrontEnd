@@ -59,24 +59,24 @@ export default function AdminPage() {
     const handleLogout = () => logout()
 
     return (
-        <div className="min-h-screen bg-bg flex flex-col">
+        <div className="min-h-screen bg-background flex flex-col">
             {/* Top nav */}
-            <header className="flex-shrink-0 bg-surface border-b border-border px-6 py-4 flex items-center justify-between">
+            <header className="flex-shrink-0 bg-white border-b border-border px-6 py-4 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-none bg-accent/15 border border-accent/30 flex items-center justify-center">
-                        <span className="text-accent text-[10px] font-bold font-mono">KE</span>
+                    <div className="w-8 h-8 rounded bg-primary-blue/15 border border-primary-blue/30 flex items-center justify-center">
+                        <span className="text-primary-blue text-[10px] font-bold font-sans">KE</span>
                     </div>
                     <div>
-                        <h1 className="text-primary text-sm font-semibold font-sora">Knowledge Engine</h1>
-                        <p className="text-muted text-[10px] font-mono">Admin Dashboard</p>
+                        <h1 className="text-text-primary text-sm font-semibold">Knowledge Engine</h1>
+                        <p className="text-text-secondary text-[10px] font-sans">Admin Dashboard</p>
                     </div>
                 </div>
                 <div className="flex items-center gap-4">
-                    <span className="text-muted text-xs font-mono hidden sm:block">{auth.email}</span>
+                    <span className="text-text-secondary text-xs font-sans hidden sm:block">{auth.email}</span>
                     <button
                         onClick={handleLogout}
                         id="admin-logout-button"
-                        className="flex items-center gap-1.5 text-muted hover:text-danger text-sm transition-colors px-3 py-1.5 rounded-none hover:bg-danger/10"
+                        className="flex items-center gap-1.5 text-text-secondary hover:text-red-500 text-sm transition-colors px-3 py-1.5 rounded hover:bg-red-50"
                     >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
@@ -89,15 +89,15 @@ export default function AdminPage() {
             {/* Content */}
             <main className="flex-1 max-w-3xl w-full mx-auto px-4 py-8">
                 {/* Tabs */}
-                <div className="flex gap-1 bg-surface border border-border rounded-none p-1 mb-8 w-fit">
+                <div className="flex gap-6 border-b-2 border-border mb-8 w-full">
                     {['ingest', 'manage'].map((tab) => (
                         <button
                             key={tab}
                             onClick={() => setActiveTab(tab)}
                             id={`admin-tab-${tab}`}
-                            className={`px-5 py-2 rounded-none text-sm font-medium capitalize transition-colors ${activeTab === tab
-                                ? 'bg-accent text-white'
-                                : 'text-muted hover:text-primary'
+                            className={`pb-3 px-2 text-sm font-medium capitalize transition-colors -mb-[2px] border-b-2 ${activeTab === tab
+                                    ? 'border-primary-blue text-primary-blue'
+                                    : 'border-transparent text-text-secondary hover:text-text-primary'
                                 }`}
                         >
                             {tab === 'ingest' ? 'Ingest Documents' : 'Manage Contexts'}
@@ -153,11 +153,11 @@ export default function AdminPage() {
                         </div>
 
                         {loadingContexts ? (
-                            <div className="text-muted text-sm text-center py-12">Loading…</div>
+                            <div className="text-text-secondary text-sm text-center py-12">Loading…</div>
                         ) : contexts.length === 0 ? (
                             <div className="text-center py-16">
-                                <p className="text-muted text-sm">No contexts found.</p>
-                                <p className="text-muted text-xs mt-1">Ingest documents first to create contexts.</p>
+                                <p className="text-text-secondary text-sm">No contexts found.</p>
+                                <p className="text-text-secondary text-xs mt-1">Ingest documents first to create contexts.</p>
                             </div>
                         ) : (
                             <div className="flex flex-col gap-4">
@@ -166,16 +166,16 @@ export default function AdminPage() {
                                     const displayName = ctx.display_name
                                     const docCount = ctx.doc_count ?? 0
                                     return (
-                                        <div key={stateKey} className="bg-surface border border-border rounded-none">
+                                        <div key={stateKey} className="card !p-0">
                                             <div className="flex items-center justify-between px-5 py-4">
                                                 <div className="flex items-center gap-2">
-                                                    <span className="inline-block w-2 h-2 rounded-none bg-success" />
+                                                    <span className="inline-block w-2 h-2 rounded bg-emerald-500" />
                                                     <div>
-                                                        <h3 className="text-primary text-sm font-semibold">{displayName}</h3>
-                                                        <p className="text-muted text-[11px] font-mono">{stateKey}</p>
+                                                        <h3 className="text-text-primary text-sm font-semibold">{displayName}</h3>
+                                                        <p className="text-text-secondary text-[11px] font-sans">{stateKey}</p>
                                                     </div>
                                                 </div>
-                                                <span className="text-muted text-xs font-mono bg-bg border border-border px-2.5 py-1 rounded-none">
+                                                <span className="text-text-secondary text-xs font-sans bg-background border border-border px-2.5 py-1 rounded">
                                                     {docCount} doc{docCount !== 1 ? 's' : ''} ingested
                                                 </span>
                                             </div>

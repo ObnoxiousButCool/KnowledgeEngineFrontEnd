@@ -248,7 +248,7 @@ export default function ChatPage() {
 
     // ─────────────────────────────────────────────────────────────────────
     return (
-        <div className="flex h-screen bg-bg overflow-hidden">
+        <div className="flex h-screen bg-background overflow-hidden">
             {/* Sidebar */}
             <SessionSidebar
                 sessions={sessions}
@@ -261,10 +261,10 @@ export default function ChatPage() {
             {/* Main */}
             <div className="flex flex-col flex-1 min-w-0">
                 {/* Top bar */}
-                <header className="flex-shrink-0 flex items-center justify-between px-6 py-3.5 border-b border-border bg-bg">
+                <header className="flex-shrink-0 flex items-center justify-between px-6 py-3.5 border-b border-border bg-background">
                     <div className="flex items-center gap-3 min-w-0">
                         {showNewSession ? (
-                            <span className="text-muted text-sm font-mono">New Chat</span>
+                            <span className="text-text-secondary text-sm font-sans">New Chat</span>
                         ) : (
                             <ContextSelector
                                 activeContexts={activeContexts}
@@ -282,7 +282,7 @@ export default function ChatPage() {
                                 disabled={isStreaming}
                             />
                         )}
-                        <span className="text-muted text-xs font-mono hidden sm:block">{auth.email}</span>
+                        <span className="text-text-secondary text-xs font-sans hidden sm:block">{auth.email}</span>
                     </div>
                 </header>
 
@@ -291,7 +291,7 @@ export default function ChatPage() {
                     {showNewSession ? (
                         /* New session context picker */
                         <div className="flex items-center justify-center h-full px-4">
-                            <div className="w-full max-w-md bg-surface border border-border rounded-none p-8 animate-fade-in">
+                            <div className="w-full max-w-md card animate-fade-in">
                                 <div className="flex items-center gap-3 mb-6">
                                     <div className="w-8 h-8 rounded-none bg-accent/15 border border-accent/30 flex items-center justify-center">
                                         <span className="text-accent text-xs font-bold font-mono">KE</span>

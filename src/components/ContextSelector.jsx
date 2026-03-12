@@ -84,7 +84,7 @@ export default function ContextSelector({
     if (isNewSession) {
         return (
             <div className={`w-full ${className}`}>
-                <h2 className="text-primary text-sm font-medium mb-2">
+                <h2 className="text-text-primary text-sm font-medium mb-2">
                     Select state context(s) to begin
                 </h2>
                 <input
@@ -92,27 +92,27 @@ export default function ContextSelector({
                     placeholder="Search states…"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    className="w-full bg-bg border border-border rounded-none px-3 py-2 text-sm text-primary placeholder-muted focus:outline-none focus:border-accent mb-3"
+                    className="input w-full mb-3"
                     autoFocus
                 />
                 {loading ? (
-                    <div className="text-muted text-sm py-4 text-center">Loading contexts…</div>
+                    <div className="text-text-secondary text-sm py-4 text-center">Loading contexts…</div>
                 ) : (
-                    <div className="grid grid-cols-3 gap-1.5 max-h-64 overflow-y-auto mb-4">
+                    <div className="grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] gap-3 max-h-64 overflow-y-auto mb-4 p-1">
                         {filteredStates.map((state) => (
                             <button
                                 key={state.state_key}
                                 onClick={() => toggle(state.state_key)}
                                 className={`
-                  text-left px-3 py-2 rounded-none text-xs border transition-colors
+                  text-left p-3 rounded-md text-sm border transition-colors flex items-center
                   ${selected.includes(state.state_key)
-                                        ? 'bg-accent/10 border-accent text-accent'
-                                        : 'bg-bg border-border text-primary hover:border-accent/50'
+                                        ? 'bg-primary-blue/10 border-primary-blue text-primary-blue font-semibold'
+                                        : 'bg-white border-border text-text-primary hover:border-primary-blue/50'
                                     }
                 `}
                             >
                                 {selected.includes(state.state_key) && (
-                                    <span className="inline-block w-1.5 h-1.5 rounded-none bg-success mr-1.5 mb-0.5" />
+                                    <span className="inline-block w-1.5 h-1.5 rounded bg-emerald-500 mr-1.5" />
                                 )}
                                 {state.display_name}
                             </button>
@@ -122,7 +122,7 @@ export default function ContextSelector({
                 <button
                     onClick={handleApply}
                     disabled={selected.length === 0}
-                    className="w-full py-2.5 rounded-none text-sm font-medium bg-accent text-white disabled:opacity-40 disabled:cursor-not-allowed hover:bg-accent/90 transition-colors"
+                    className="w-full btn-primary font-medium flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed"
                     id="context-selector-apply"
                 >
                     {selected.length === 0
@@ -151,7 +151,7 @@ export default function ContextSelector({
                 )}
                 <button
                     onClick={() => setOpen((o) => !o)}
-                    className="text-xs text-accent hover:text-accent/80 transition-colors underline underline-offset-2"
+                    className="text-xs text-primary-blue hover:text-primary-hover transition-colors underline underline-offset-2"
                     id="context-selector-change"
                     aria-label="Change context"
                 >
