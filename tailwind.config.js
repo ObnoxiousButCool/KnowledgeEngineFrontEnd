@@ -7,37 +7,37 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Professional light theme base
-        bg: '#f8fafc',
+        // Technossus Digital Solutions Studio UI palette
+        bg: '#ffffff',    // White content area
         surface: '#ffffff',
-        elevated: '#f1f5f9',
-        border: '#e2e8f0',
-        // Accent — professional corporate blue
-        accent: '#0284c7',
-        'accent-dim': '#bae6fd',
-        // Text hierarchy
-        primary: '#0f172a',
-        secondary: '#334155',
-        muted: '#64748b',
+        elevated: '#f8f9fa',
+        border: '#e0e0e0',    // Light grey for flat dividers
+        sidebar: '#1e2d4a',    // Deep navy sidebar
+        'sidebar-text': '#cdd8e8',    // Muted cool-grey
+        header: '#4a5e7a',    // Steel-blue table headers
+        // Brand/Action
+        accent: '#3a8fd1',    // Action icons
+        'accent-dim': '#e8f4fd',
+        // Text
+        primary: '#333333',
+        secondary: '#555555',
+        muted: '#757575',
         // Status
-        success: '#059669',
-        danger: '#dc2626',
-        warning: '#d97706',
+        success: '#4caf7d',    // Green export icons
+        danger: '#dc3545',
+        warning: '#ffc107',
       },
       fontFamily: {
-        // Playfair Display for headings — traditional legal gravitas
-        display: ['"Playfair Display"', 'Georgia', 'serif'],
-        // Source Sans 3 for body — clean and readable
-        sans: ['"Source Sans 3"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        // JetBrains Mono for code/technical content
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        display: ['Roboto', 'sans-serif'],
+        sans: ['Roboto', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
       },
       fontSize: {
         '2xs': ['0.65rem', { lineHeight: '1rem' }],
       },
       boxShadow: {
-        'inset-border': 'inset 0 0 0 1px rgba(15,23,42,0.05)',
-        'soft-glow': '0 4px 20px rgba(0,0,0,0.05)',
+        'inset-border': 'none',
+        'soft-glow': 'none',
       },
       animation: {
         'fade-in': 'fadeIn 0.2s ease-out',

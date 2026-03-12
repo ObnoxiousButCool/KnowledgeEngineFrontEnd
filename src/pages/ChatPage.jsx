@@ -291,9 +291,9 @@ export default function ChatPage() {
                     {showNewSession ? (
                         /* New session context picker */
                         <div className="flex items-center justify-center h-full px-4">
-                            <div className="w-full max-w-md bg-surface border border-border rounded-2xl p-8 shadow-2xl animate-fade-in">
+                            <div className="w-full max-w-md bg-surface border border-border rounded-none p-8 animate-fade-in">
                                 <div className="flex items-center gap-3 mb-6">
-                                    <div className="w-8 h-8 rounded-lg bg-accent/15 border border-accent/30 flex items-center justify-center">
+                                    <div className="w-8 h-8 rounded-none bg-accent/15 border border-accent/30 flex items-center justify-center">
                                         <span className="text-accent text-xs font-bold font-mono">KE</span>
                                     </div>
                                     <div>

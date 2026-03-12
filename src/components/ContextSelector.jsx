@@ -3,7 +3,7 @@ import { api } from '../api'
 import { useAuth } from '../context/AuthContext'
 
 // Dot color for active state pill
-const DOT = <span className="inline-block w-2 h-2 rounded-full bg-success mr-1.5 flex-shrink-0" />
+const DOT = <span className="inline-block w-2 h-2 rounded-none bg-success mr-1.5 flex-shrink-0" />
 
 export default function ContextSelector({
     activeContexts = [],
@@ -92,7 +92,7 @@ export default function ContextSelector({
                     placeholder="Search states…"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    className="w-full bg-bg border border-border rounded-lg px-3 py-2 text-sm text-primary placeholder-muted focus:outline-none focus:border-accent mb-3"
+                    className="w-full bg-bg border border-border rounded-none px-3 py-2 text-sm text-primary placeholder-muted focus:outline-none focus:border-accent mb-3"
                     autoFocus
                 />
                 {loading ? (
@@ -104,7 +104,7 @@ export default function ContextSelector({
                                 key={state.state_key}
                                 onClick={() => toggle(state.state_key)}
                                 className={`
-                  text-left px-3 py-2 rounded-md text-xs border transition-colors
+                  text-left px-3 py-2 rounded-none text-xs border transition-colors
                   ${selected.includes(state.state_key)
                                         ? 'bg-accent/10 border-accent text-accent'
                                         : 'bg-bg border-border text-primary hover:border-accent/50'
@@ -112,7 +112,7 @@ export default function ContextSelector({
                 `}
                             >
                                 {selected.includes(state.state_key) && (
-                                    <span className="inline-block w-1.5 h-1.5 rounded-full bg-success mr-1.5 mb-0.5" />
+                                    <span className="inline-block w-1.5 h-1.5 rounded-none bg-success mr-1.5 mb-0.5" />
                                 )}
                                 {state.display_name}
                             </button>
@@ -122,7 +122,7 @@ export default function ContextSelector({
                 <button
                     onClick={handleApply}
                     disabled={selected.length === 0}
-                    className="w-full py-2.5 rounded-lg text-sm font-medium bg-accent text-white disabled:opacity-40 disabled:cursor-not-allowed hover:bg-accent/90 transition-colors"
+                    className="w-full py-2.5 rounded-none text-sm font-medium bg-accent text-white disabled:opacity-40 disabled:cursor-not-allowed hover:bg-accent/90 transition-colors"
                     id="context-selector-apply"
                 >
                     {selected.length === 0
@@ -141,7 +141,7 @@ export default function ContextSelector({
                     activeContexts.map((stateKey) => (
                         <span
                             key={stateKey}
-                            className="inline-flex items-center px-2.5 py-1 rounded-full text-xs bg-surface border border-border text-primary"
+                            className="inline-flex items-center px-2.5 py-1 rounded-none text-xs bg-surface border border-border text-primary"
                         >
                             {DOT}{getDisplayName(stateKey) || stateKey}
                         </span>
@@ -160,7 +160,7 @@ export default function ContextSelector({
             </div>
 
             {open && (
-                <div className="absolute top-full left-0 mt-2 w-80 bg-surface border border-border rounded-xl shadow-2xl z-30 p-4">
+                <div className="absolute top-full left-0 mt-2 w-80 bg-surface border border-border rounded-none shadow-none z-30 p-4">
                     <p className="text-xs text-muted mb-2 font-medium uppercase tracking-wide">
                         Select States
                     </p>
@@ -169,7 +169,7 @@ export default function ContextSelector({
                         placeholder="Search states…"
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        className="w-full bg-bg border border-border rounded-lg px-3 py-2 text-sm text-primary placeholder-muted focus:outline-none focus:border-accent mb-3"
+                        className="w-full bg-bg border border-border rounded-none px-3 py-2 text-sm text-primary placeholder-muted focus:outline-none focus:border-accent mb-3"
                         autoFocus
                     />
                     {loading ? (
@@ -180,7 +180,7 @@ export default function ContextSelector({
                                 <label
                                     key={state.state_key}
                                     className={`
-                    flex items-center gap-2.5 px-2 py-1.5 rounded-md cursor-pointer text-sm transition-colors
+                    flex items-center gap-2.5 px-2 py-1.5 rounded-none cursor-pointer text-sm transition-colors
                     ${selected.includes(state.state_key)
                                             ? 'bg-accent/10 text-accent'
                                             : 'text-primary hover:bg-bg'
@@ -204,7 +204,7 @@ export default function ContextSelector({
                     <button
                         onClick={handleApply}
                         disabled={selected.length === 0}
-                        className="w-full py-2 rounded-lg text-sm font-medium bg-accent text-white disabled:opacity-40 disabled:cursor-not-allowed hover:bg-accent/90 transition-colors"
+                        className="w-full py-2 rounded-none text-sm font-medium bg-accent text-white disabled:opacity-40 disabled:cursor-not-allowed hover:bg-accent/90 transition-colors"
                         id="context-selector-apply-mid"
                     >
                         Apply ({selected.length} selected)

@@ -38,7 +38,7 @@ export default function LoginPage() {
             <div className="w-full max-w-sm animate-fade-in">
                 {/* Brand */}
                 <div className="flex flex-col items-center mb-10">
-                    <div className="w-12 h-12 rounded-2xl bg-accent/10 border border-accent/30 flex items-center justify-center mb-4">
+                    <div className="w-12 h-12 rounded-none bg-accent/10 border border-accent/30 flex items-center justify-center mb-4">
                         <span className="text-accent text-lg font-bold font-mono">KE</span>
                     </div>
                     <h1 className="text-primary text-xl font-semibold font-sora">Knowledge Engine</h1>
@@ -46,7 +46,7 @@ export default function LoginPage() {
                 </div>
 
                 {/* Card */}
-                <div className="bg-surface border border-border rounded-2xl p-8 shadow-2xl">
+                <div className="bg-surface border border-border rounded-none p-8 shadow-none">
                     <h2 className="text-primary text-base font-semibold mb-6">Sign in to your account</h2>
 
                     <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
@@ -62,7 +62,7 @@ export default function LoginPage() {
                                 placeholder="you@example.com"
                                 autoComplete="email"
                                 required
-                                className="w-full bg-bg border border-border rounded-lg px-3 py-2.5 text-sm text-primary placeholder-muted focus:outline-none focus:border-accent transition-colors"
+                                className="w-full bg-bg border border-border rounded-none px-3 py-2.5 text-sm text-primary placeholder-muted focus:outline-none focus:border-accent transition-colors"
                             />
                         </div>
 
@@ -78,12 +78,12 @@ export default function LoginPage() {
                                 placeholder="••••••••"
                                 autoComplete="current-password"
                                 required
-                                className="w-full bg-bg border border-border rounded-lg px-3 py-2.5 text-sm text-primary placeholder-muted focus:outline-none focus:border-accent transition-colors"
+                                className="w-full bg-bg border border-border rounded-none px-3 py-2.5 text-sm text-primary placeholder-muted focus:outline-none focus:border-accent transition-colors"
                             />
                         </div>
 
                         {error && (
-                            <div className="px-3 py-2.5 rounded-lg bg-danger/10 border border-danger/30 text-danger text-sm">
+                            <div className="px-3 py-2.5 rounded-none bg-danger/10 border border-danger/30 text-danger text-sm">
                                 {error}
                             </div>
                         )}
@@ -92,7 +92,7 @@ export default function LoginPage() {
                             type="submit"
                             id="login-button"
                             disabled={loading}
-                            className="w-full py-2.5 mt-1 rounded-lg bg-accent text-white text-sm font-medium hover:bg-accent/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+                            className="w-full py-2.5 mt-1 rounded-none bg-accent text-white text-sm font-medium hover:bg-accent/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
                         >
                             {loading ? (
                                 <>
