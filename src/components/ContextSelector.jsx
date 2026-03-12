@@ -5,6 +5,12 @@ import { useAuth } from '../context/AuthContext'
 // Dot color for active state pill
 const DOT = <span className="inline-block w-2 h-2 rounded-none bg-success mr-1.5 flex-shrink-0" />
 
+export const formatStateName = (name) => {
+    if (!name) return name;
+    if (name.length === 2) return name.toUpperCase();
+    return name.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()).join(' ');
+};
+
 export default function ContextSelector({
     activeContexts = [],
     onApply,
@@ -33,11 +39,11 @@ export default function ContextSelector({
                 .then((data) => {
                     // API returns [{id, state_key, display_name, doc_count}, ...]
                     const states = Array.isArray(data)
-                        ? data.map((s) =>
-                            typeof s === 'string'
-                                ? { state_key: s, display_name: s }
-                                : { state_key: s.state_key, display_name: s.display_name || s.state_key }
-                        )
+                        ? data.map((s) => {
+                            const key = typeof s === 'string' ? s : s.state_key;
+                            const dName = typeof s === 'string' ? s : (s.display_name || s.state_key);
+                            return { state_key: key, display_name: formatStateName(dName) };
+                        })
                         : []
                     setAllStates(states)
                 })
@@ -77,7 +83,7 @@ export default function ContextSelector({
     // Helper: get display name for a state_key
     const getDisplayName = (stateKey) => {
         const found = allStates.find((s) => s.state_key === stateKey)
-        return found ? found.display_name : stateKey
+        return found ? found.display_name : formatStateName(stateKey)
     }
 
     // For new session: full-width prominent selector
@@ -141,9 +147,9 @@ export default function ContextSelector({
                     activeContexts.map((stateKey) => (
                         <span
                             key={stateKey}
-                            className="inline-flex items-center px-2.5 py-1 rounded-none text-xs bg-surface border border-border text-primary"
+                            className="inline-flex items-center px-2 py-0.5 rounded text-xs bg-white shadow-sm border border-border text-primary font-medium"
                         >
-                            {DOT}{getDisplayName(stateKey) || stateKey}
+                            {DOT}{getDisplayName(stateKey)}
                         </span>
                     ))
                 ) : (

@@ -50,15 +50,15 @@ export default function AdminIngestion({ onToast }) {
     }
 
     return (
-        <div className="bg-surface border border-border rounded-none p-6">
-            <h2 className="text-primary text-base font-semibold mb-1">Ingest Legal Document</h2>
-            <p className="text-muted text-xs mb-5">
+        <div className="bg-surface border border-border rounded-none p-5 h-fit">
+            <h2 className="text-primary text-sm font-semibold mb-1">Ingest Legal Document</h2>
+            <p className="text-muted text-[11px] mb-4">
                 Upload a PDF, DOCX, or TXT file to add it to a state-specific knowledge context.
             </p>
 
             {/* State dropdown */}
-            <div className="mb-4">
-                <label className="block text-xs text-muted uppercase tracking-wide font-mono mb-1.5">
+            <div className="mb-3">
+                <label className="block text-[10px] text-muted uppercase tracking-wide font-mono mb-1">
                     State / Context
                 </label>
                 {loadingContexts ? (
@@ -83,8 +83,8 @@ export default function AdminIngestion({ onToast }) {
             </div>
 
             {/* File picker */}
-            <div className="mb-5">
-                <label className="block text-xs text-muted uppercase tracking-wide font-mono mb-1.5">
+            <div className="mb-4">
+                <label className="block text-[10px] text-muted uppercase tracking-wide font-mono mb-1">
                     Document
                 </label>
                 <input
@@ -97,15 +97,15 @@ export default function AdminIngestion({ onToast }) {
                 />
                 <div
                     onClick={() => fileInputRef.current?.click()}
-                    className="cursor-pointer w-full border border-dashed border-border rounded-none px-4 py-6 flex flex-col items-center justify-center gap-2 hover:border-accent/50 transition-colors group"
+                    className="cursor-pointer w-full border border-dashed border-border rounded-none px-3 py-4 flex flex-col items-center justify-center gap-1.5 hover:border-accent/50 hover:bg-black/[0.02] transition-colors group"
                 >
-                    <svg className="w-6 h-6 text-muted group-hover:text-accent transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-5 h-5 text-muted group-hover:text-accent transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
                     </svg>
                     {file ? (
-                        <span className="text-sm text-primary font-mono truncate max-w-full px-2">{file.name}</span>
+                        <span className="text-xs text-primary font-mono truncate max-w-full px-2">{file.name}</span>
                     ) : (
-                        <span className="text-sm text-muted">Click to select a file (.pdf, .docx, .txt)</span>
+                        <span className="text-[11px] text-muted text-center leading-tight">Click to select a file<br />(.pdf, .docx, .txt)</span>
                     )}
                 </div>
             </div>
@@ -115,7 +115,7 @@ export default function AdminIngestion({ onToast }) {
                 onClick={handleIngest}
                 disabled={!stateKey || !file || uploading}
                 id="admin-ingest-button"
-                className="w-full py-2.5 rounded-none text-sm font-medium bg-accent text-white disabled:opacity-40 disabled:cursor-not-allowed hover:bg-accent/90 transition-colors flex items-center justify-center gap-2"
+                className="w-full py-2 rounded-none text-sm font-medium bg-accent text-white disabled:opacity-40 disabled:cursor-not-allowed hover:bg-accent/90 transition-colors flex items-center justify-center gap-2 shadow-sm active:translate-y-[1px]"
             >
                 {uploading ? (
                     <>

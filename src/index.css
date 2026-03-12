@@ -68,11 +68,11 @@
   }
 
   .card {
-    @apply bg-white rounded-lg p-6 shadow-card;
+    @apply bg-white rounded-lg p-5 shadow-card border border-border transition-shadow hover:shadow-md;
   }
 
   .input {
-    @apply border border-border rounded px-2.5 py-2 text-sm bg-white transition-colors duration-200 focus:border-primary-blue focus:outline-none;
+    @apply border border-border rounded px-3 py-2 text-sm bg-white transition-all duration-200 focus:border-primary-blue focus:ring-1 focus:ring-primary-blue/30 focus:outline-none hover:border-gray-400;
   }
 
   .sidebar-item {
@@ -94,6 +94,10 @@
 
   .chat-bubble-ai {
     @apply bg-white border border-border rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-text-primary shadow-soft;
+  }
+
+  .sidebar-resizer {
+    @apply w-1.5 cursor-col-resize bg-transparent hover:border-r-2 hover:border-primary-blue active:border-r-2 active:border-primary-blue transition-all absolute right-0 top-0 bottom-0 z-10;
   }
 
   /* Global defined classes from reference */

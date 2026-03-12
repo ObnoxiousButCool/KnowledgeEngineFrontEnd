@@ -30,8 +30,37 @@ export default function ChatPage() {
     // Uploaded document
     const [uploadedDoc, setUploadedDoc] = useState(null)
 
+    // Sidebar
+    const [sidebarWidth, setSidebarWidth] = useState(260)
+    const [isCollapsed, setIsCollapsed] = useState(false)
+    const isResizing = useRef(false)
+
     // Abort controller for SSE
     const abortRef = useRef(null)
+
+    // ── Sidebar Resize ───────────────────────────────────────────────────────
+    const handleMouseMove = useCallback((e) => {
+        if (!isResizing.current) return
+        const newWidth = Math.max(200, Math.min(e.clientX, 420))
+        setSidebarWidth(newWidth)
+        setIsCollapsed(prev => prev && newWidth > 200 ? false : prev)
+    }, [])
+
+    const handleMouseUp = useCallback(() => {
+        isResizing.current = false
+        document.body.style.cursor = 'default'
+        document.removeEventListener('mousemove', handleMouseMove)
+        document.removeEventListener('mouseup', handleMouseUp)
+    }, [handleMouseMove])
+
+    const handleMouseDown = useCallback(() => {
+        isResizing.current = true
+        document.body.style.cursor = 'col-resize'
+        document.addEventListener('mousemove', handleMouseMove)
+        document.addEventListener('mouseup', handleMouseUp)
+    }, [handleMouseMove, handleMouseUp])
+
+    const toggleCollapse = () => setIsCollapsed(!isCollapsed)
 
     // ── Load sessions on mount ─────────────────────────────────────────────
     useEffect(() => {
@@ -95,7 +124,7 @@ export default function ChatPage() {
     const handleContextApply = async (selectedContexts) => {
         // Create a new session with the chosen contexts
         try {
-            const title = selectedContexts.join(', ')
+            const title = "New Chat"
             const session = await api.createSession(auth.token, title, selectedContexts)
             setSessions((prev) => [session, ...prev])
             setShowNewSession(false)
@@ -149,8 +178,23 @@ export default function ChatPage() {
     }
 
     // ── Send (SSE streaming) ───────────────────────────────────────────────
+    const renameChatTitle = (text) => {
+        const words = text.trim().split(/\s+/)
+        let newTitle = words.slice(0, 6).join(' ')
+        if (newTitle.length > 40) {
+            newTitle = newTitle.substring(0, 37) + '...'
+        }
+        return newTitle || 'New Chat'
+    }
+
     const handleSend = useCallback(async (text) => {
         if (!activeSessionId || !text.trim() || isStreaming) return
+
+        const isFirstMessage = messages.filter(m => m.role === 'user').length === 0
+        if (isFirstMessage) {
+            const newTitle = renameChatTitle(text)
+            setSessions(prev => prev.map(s => s.id === activeSessionId ? { ...s, title: newTitle } : s))
+        }
 
         // Add user message
         const userMsg = { id: mkId(), role: 'user', content: text, timestamp: new Date().toISOString() }
@@ -250,13 +294,24 @@ export default function ChatPage() {
     return (
         <div className="flex h-screen bg-background overflow-hidden">
             {/* Sidebar */}
-            <SessionSidebar
-                sessions={sessions}
-                activeSessionId={activeSessionId}
-                onSelectSession={handleSelectSession}
-                onNewChat={handleNewChat}
-                onLogout={handleLogout}
-            />
+            <div className={`relative flex-shrink-0 z-20 ${isResizing.current ? '' : 'transition-all duration-300'}`} style={{ width: isCollapsed ? 64 : sidebarWidth }}>
+                <SessionSidebar
+                    sessions={sessions}
+                    activeSessionId={activeSessionId}
+                    onSelectSession={handleSelectSession}
+                    onNewChat={handleNewChat}
+                    onLogout={handleLogout}
+                    width="100%"
+                    isCollapsed={isCollapsed}
+                    onToggleCollapse={toggleCollapse}
+                />
+                {!isCollapsed && (
+                    <div
+                        className="sidebar-resizer"
+                        onMouseDown={handleMouseDown}
+                    />
+                )}
+            </div>
 
             {/* Main */}
             <div className="flex flex-col flex-1 min-w-0">

@@ -17,8 +17,8 @@ export default function MessageBubble({ message }) {
 
     if (message.role === 'user') {
         return (
-            <div className="flex justify-end mb-4">
-                <div className="max-w-[70%]">
+            <div className="flex justify-end mb-2">
+                <div className="max-w-[75%]">
                     <div className="chat-bubble-user">
                         {message.content}
                     </div>
@@ -34,13 +34,13 @@ export default function MessageBubble({ message }) {
 
     // assistant
     return (
-        <div className="flex justify-start mb-4">
-            <div className="max-w-[80%]">
-                <div className="flex items-center gap-2 mb-1.5">
-                    <div className="w-5 h-5 rounded-full bg-primary-blue/15 border border-primary-blue/30 flex items-center justify-center flex-shrink-0">
-                        <span className="text-primary-blue text-[9px] font-bold font-sans">KE</span>
+        <div className="flex justify-start mb-2">
+            <div className="max-w-[85%]">
+                <div className="flex items-center gap-1.5 mb-1">
+                    <div className="w-5 h-5 rounded bg-primary-blue/15 border border-primary-blue/30 flex items-center justify-center flex-shrink-0">
+                        <span className="text-primary-blue text-[9px] font-bold font-sans">DS</span>
                     </div>
-                    <span className="text-text-secondary text-[11px] font-sans">Knowledge Engine</span>
+                    <span className="text-text-secondary text-[10px] font-sans font-medium uppercase tracking-wider">Knowledge Engine</span>
                 </div>
                 <div className="chat-bubble-ai">
                     <div className="prose prose-sm max-w-none text-text-primary">

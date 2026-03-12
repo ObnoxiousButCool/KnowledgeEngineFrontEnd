@@ -73,7 +73,7 @@ export default function ChatWindow({
     return (
         <div className="flex flex-col h-full">
             {/* Messages area */}
-            <div className="flex-1 overflow-y-auto px-6 py-4 space-y-1">
+            <div className="flex-1 overflow-y-auto px-4 py-2 space-y-1">
                 {isLoadingHistory ? (
                     <MessageSkeleton />
                 ) : messages.length === 0 ? (
@@ -93,7 +93,7 @@ export default function ChatWindow({
             </div>
 
             {/* Input bar */}
-            <div className="border-t border-border px-6 py-4 bg-background flex-shrink-0">
+            <div className="border-t border-border px-4 py-3 bg-background flex-shrink-0">
                 {/* Uploaded doc chip */}
                 {uploadedDoc && (
                     <div className="flex items-center gap-2 mb-3">

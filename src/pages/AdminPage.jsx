@@ -3,6 +3,7 @@ import { useAuth } from '../context/AuthContext'
 import { useToast, ToastContainer } from '../hooks/useToast.jsx'
 import { api } from '../api'
 import AdminIngestion from '../components/AdminIngestion'
+import { formatStateName } from '../components/ContextSelector'
 
 export default function AdminPage() {
     const { auth, logout } = useAuth()
@@ -24,7 +25,10 @@ export default function AdminPage() {
             const data = await api.adminGetContexts(auth.token)
             // Backend may return { contexts: [...] } or just an array
             const list = Array.isArray(data) ? data : (data.contexts || [])
-            setContexts(list)
+            setContexts(list.map(c => ({
+                ...c,
+                display_name: formatStateName(c.display_name || c.state_key)
+            })))
         } catch (err) {
             toastError(err.message || 'Failed to load contexts')
         } finally {
@@ -96,8 +100,8 @@ export default function AdminPage() {
                             onClick={() => setActiveTab(tab)}
                             id={`admin-tab-${tab}`}
                             className={`pb-3 px-2 text-sm font-medium capitalize transition-colors -mb-[2px] border-b-2 ${activeTab === tab
-                                    ? 'border-primary-blue text-primary-blue'
-                                    : 'border-transparent text-text-secondary hover:text-text-primary'
+                                ? 'border-primary-blue text-primary-blue'
+                                : 'border-transparent text-text-secondary hover:text-text-primary'
                                 }`}
                         >
                             {tab === 'ingest' ? 'Ingest Documents' : 'Manage Contexts'}
@@ -106,27 +110,34 @@ export default function AdminPage() {
                 </div>
 
                 {activeTab === 'ingest' ? (
-                    <div className="animate-fade-in">
-                        <AdminIngestion
-                            onToast={(msg, type) =>
-                                type === 'success' ? toastSuccess(msg) : toastError(msg)
-                            }
-                        />
+                    <div className="animate-fade-in grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="max-w-full">
+                            <AdminIngestion
+                                onToast={(msg, type) =>
+                                    type === 'success' ? toastSuccess(msg) : toastError(msg)
+                                }
+                            />
+                        </div>
 
                         {/* Ingestion status peek */}
-                        <div className="mt-6">
-                            <button
-                                onClick={fetchIngestionStatus}
-                                className="text-xs text-accent underline underline-offset-2 hover:text-accent/80 transition-colors"
-                            >
-                                Refresh ingestion status
-                            </button>
-                            {ingestionStatus.length > 0 && (
-                                <div className="mt-3 flex flex-col gap-2">
+                        <div className="bg-surface border border-border p-5 h-fit">
+                            <div className="flex items-center justify-between mb-3">
+                                <h2 className="text-primary text-sm font-semibold">Recent Ingestions</h2>
+                                <button
+                                    onClick={fetchIngestionStatus}
+                                    className="text-xs text-accent underline underline-offset-2 hover:text-accent/80 transition-colors"
+                                >
+                                    Refresh
+                                </button>
+                            </div>
+                            {ingestionStatus.length === 0 ? (
+                                <p className="text-muted text-xs">No recent ingestion jobs.</p>
+                            ) : (
+                                <div className="flex flex-col gap-1.5 max-h-[300px] overflow-y-auto pr-1">
                                     {ingestionStatus.map((job, i) => (
-                                        <div key={i} className="flex items-center justify-between bg-surface border border-border rounded-none px-4 py-2.5 text-sm">
-                                            <span className="text-primary font-mono text-xs truncate">{job.filename || job.id}</span>
-                                            <span className={`text-xs px-2 py-0.5 rounded-none border font-mono ${job.status === 'completed'
+                                        <div key={i} className="flex items-center justify-between bg-white border border-border px-3 py-2 text-sm w-full">
+                                            <span className="text-primary font-mono text-[11px] truncate mr-2 flex-1">{job.filename || job.id}</span>
+                                            <span className={`text-[10px] px-1.5 py-0.5 border font-sans uppercase tracking-wider flex-shrink-0 ${job.status === 'completed'
                                                 ? 'border-success/30 text-success bg-success/5'
                                                 : job.status === 'failed'
                                                     ? 'border-danger/30 text-danger bg-danger/10'
@@ -160,28 +171,35 @@ export default function AdminPage() {
                                 <p className="text-text-secondary text-xs mt-1">Ingest documents first to create contexts.</p>
                             </div>
                         ) : (
-                            <div className="flex flex-col gap-4">
-                                {contexts.map((ctx) => {
-                                    const stateKey = ctx.state_key
-                                    const displayName = ctx.display_name
-                                    const docCount = ctx.doc_count ?? 0
-                                    return (
-                                        <div key={stateKey} className="card !p-0">
-                                            <div className="flex items-center justify-between px-5 py-4">
-                                                <div className="flex items-center gap-2">
-                                                    <span className="inline-block w-2 h-2 rounded bg-emerald-500" />
-                                                    <div>
-                                                        <h3 className="text-text-primary text-sm font-semibold">{displayName}</h3>
-                                                        <p className="text-text-secondary text-[11px] font-sans">{stateKey}</p>
-                                                    </div>
-                                                </div>
-                                                <span className="text-text-secondary text-xs font-sans bg-background border border-border px-2.5 py-1 rounded">
-                                                    {docCount} doc{docCount !== 1 ? 's' : ''} ingested
-                                                </span>
-                                            </div>
-                                        </div>
-                                    )
-                                })}
+                            <div className="border border-border rounded overflow-hidden shadow-sm">
+                                <table className="w-full text-left text-sm">
+                                    <thead className="bg-bg text-muted border-b border-border text-xs font-semibold uppercase tracking-wider">
+                                        <tr>
+                                            <th className="px-4 py-3">State</th>
+                                            <th className="px-4 py-3 font-mono">Key</th>
+                                            <th className="px-4 py-3 text-right">Docs</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-border bg-white">
+                                        {contexts.map((ctx) => {
+                                            const stateKey = ctx.state_key
+                                            const displayName = ctx.display_name
+                                            const docCount = ctx.doc_count ?? 0
+                                            return (
+                                                <tr key={stateKey} className="hover:bg-bg/50 transition-colors group">
+                                                    <td className="px-4 py-2.5 flex items-center gap-2">
+                                                        <span className="inline-block w-2 h-2 rounded bg-emerald-500 flex-shrink-0" />
+                                                        <span className="font-medium text-primary text-[13px]">{displayName}</span>
+                                                    </td>
+                                                    <td className="px-4 py-2.5 text-muted font-mono text-[11px]">{stateKey}</td>
+                                                    <td className="px-4 py-2.5 text-muted text-right text-[13px] font-medium">
+                                                        {docCount}
+                                                    </td>
+                                                </tr>
+                                            )
+                                        })}
+                                    </tbody>
+                                </table>
                             </div>
                         )}
                     </div>
