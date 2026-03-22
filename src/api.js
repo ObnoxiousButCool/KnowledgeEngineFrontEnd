@@ -154,8 +154,50 @@ export const api = {
         if (!res.ok) throw new Error("Failed to load ingestion status")
         return res.json()
     },
-}
 
-// SSE streaming is handled directly in ChatWindow.jsx using fetch + ReadableStream
-// Backend sends: data: {"type": "token", "content": "..."} and data: {"type": "done"}
+    // Document management (new endpoints)
+    adminGetContextDocuments: async (token, contextId) => {
+        const res = await fetch(`${BASE}/admin/context/${contextId}/documents`, {
+            headers: authHeaders(token),
+        })
+        if (!res.ok) throw new Error("Failed to load documents")
+        return res.json()
+    },
+
+    adminPauseDocument: async (token, docId) => {
+        const res = await fetch(`${BASE}/admin/document/${docId}/pause`, {
+            method: "PATCH",
+            headers: authHeaders(token),
+        })
+        if (!res.ok) {
+            const err = await res.json().catch(() => ({ detail: "Pause failed" }))
+            throw new Error(err.detail || "Pause failed")
+        }
+        return res.json()
+    },
+
+    adminResumeDocument: async (token, docId) => {
+        const res = await fetch(`${BASE}/admin/document/${docId}/resume`, {
+            method: "PATCH",
+            headers: authHeaders(token),
+        })
+        if (!res.ok) {
+            const err = await res.json().catch(() => ({ detail: "Resume failed" }))
+            throw new Error(err.detail || "Resume failed")
+        }
+        return res.json()
+    },
+
+    adminDeleteDocument: async (token, docId) => {
+        const res = await fetch(`${BASE}/admin/document/${docId}`, {
+            method: "DELETE",
+            headers: authHeaders(token),
+        })
+        if (!res.ok) {
+            const err = await res.json().catch(() => ({ detail: "Delete failed" }))
+            throw new Error(err.detail || "Delete failed")
+        }
+        return res.json()
+    },
+}
 export const BASE_URL = BASE

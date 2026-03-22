@@ -19,11 +19,19 @@ export default {
         },
         background: '#f5f7fb',
         card: '#ffffff',
+        surface: '#fafbfc',
         text: {
           primary: '#2b2b2b',
           secondary: '#6b7280',
         },
         border: '#e5e7eb',
+        // Action colors
+        accent: '#3b82b6',
+        success: '#10b981',
+        warning: '#f59e0b',    // Pause action
+        danger: '#ef4444',      // Delete action
+        muted: '#9ca3af',
+        bg: '#f9fafb',
       },
       fontFamily: {
         sans: ['"Open Sans"', 'sans-serif'],
