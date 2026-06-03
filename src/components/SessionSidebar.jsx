@@ -4,146 +4,105 @@ export default function SessionSidebar({
     onSelectSession,
     onNewChat,
     onLogout,
-    width = 260,
+    width = 288,
     isCollapsed = false,
     onToggleCollapse
 }) {
-    const formatDate = (ts) => {
-        if (!ts) return ''
-        try {
-            const d = new Date(ts)
-            const now = new Date()
-            const diff = (now - d) / 1000
-            if (diff < 60) return 'Just now'
-            if (diff < 3600) return `${Math.floor(diff / 60)}m ago`
-            if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`
-            return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
-        } catch {
-            return ''
-        }
-    }
-
     return (
-        <div className="flex flex-col h-full bg-sidebar-blue border-r-0 relative transition-all duration-300" style={{ width: isCollapsed ? 64 : width }}>
-            {/* Logo/Brand */}
-            <div className={`px-4 py-4 border-b border-white/10 flex-shrink-0 flex items-center ${isCollapsed ? 'justify-center' : 'justify-between'}`}>
-                {!isCollapsed ? (
-                    <div className="flex items-center gap-2 overflow-hidden">
-                        <div className="min-w-0">
-                            <h1 className="text-white text-sm font-semibold leading-tight truncate">
-                                Digital Solutions Studio
-                            </h1>
-                            <p className="text-white/60 text-[10px] font-sans truncate">Knowledge Engine</p>
-                        </div>
-                    </div>
-                ) : (
-                    <div className="w-8 h-8 rounded bg-primary-blue/15 border border-primary-blue/30 flex items-center justify-center">
-                        <span className="text-primary-blue text-[10px] font-bold font-sans">DS</span>
-                    </div>
-                )}
+        <aside className="flex flex-col h-full bg-slate-50 border-r-0 relative transition-all duration-300 z-40 hidden md:flex" style={{ width: isCollapsed ? 80 : width }}>
+            {/* Header section */}
+            <div className={`p-6 flex items-center ${isCollapsed ? 'justify-center px-4' : 'space-x-3'} flex-shrink-0`}>
+                <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-white shrink-0 shadow-sm">
+                    <span className="material-symbols-outlined text-[20px]" data-icon="account_balance">account_balance</span>
+                </div>
                 {!isCollapsed && (
-                    <button onClick={onToggleCollapse} className="text-white/50 hover:text-white focus:outline-none p-1 shrink-0" title="Collapse Sidebar">
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 19l-7-7 7-7m8 14l-7-7 7-7" /></svg>
-                    </button>
+                    <div className="overflow-hidden">
+                        <h1 className="text-xl font-bold tracking-tighter text-slate-900 truncate">Digital Curator</h1>
+                        <p className="text-xs text-slate-500 font-medium uppercase tracking-widest truncate">Legal Intelligence</p>
+                    </div>
                 )}
             </div>
 
-            {isCollapsed && (
-                <button onClick={onToggleCollapse} className="text-white/50 hover:text-white p-2 mx-auto mt-2" title="Expand Sidebar">
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 5l7 7-7 7M5 5l7 7-7 7" /></svg>
-                </button>
-            )}
-
-            {/* New Chat Button */}
-            <div className={`px-3 py-3 flex-shrink-0 ${isCollapsed ? 'flex justify-center' : ''}`}>
-                <button
+            {/* CTA */}
+            <div className={`px-6 mb-8 flex-shrink-0 ${isCollapsed ? 'px-4' : ''}`}>
+                <button 
                     onClick={onNewChat}
-                    id="new-chat-button"
                     title={isCollapsed ? "New Chat" : ""}
-                    className={`flex items-center justify-center gap-2 rounded border border-white/20 text-white/80 hover:bg-white/10 hover:text-white transition-colors text-sm group ${isCollapsed ? 'w-10 h-10 p-0' : 'w-full px-3 py-2'}`}
+                    className={`w-full flex items-center justify-center space-x-2 ${isCollapsed ? 'p-3' : 'py-3 px-4'} primary-gradient text-white rounded-lg font-semibold shadow-sm transform transition-transform active:scale-95 duration-150`}
                 >
-                    <svg
-                        className="w-4 h-4 transition-colors shrink-0"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                    >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                    </svg>
+                    <span className="material-symbols-outlined text-sm" data-icon="add_comment">add_comment</span>
                     {!isCollapsed && <span className="truncate">New Chat</span>}
                 </button>
             </div>
 
-            {/* Sessions List */}
-            <div className="flex-1 overflow-y-auto px-2 py-1 mt-2">
+            {/* Navigation Threads */}
+            <nav className="flex-1 px-4 space-y-1 overflow-y-auto custom-scrollbar">
+                {!isCollapsed && (
+                    <p className="px-2 mb-2 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Recent Threads</p>
+                )}
+                
                 {sessions.length === 0 ? (
                     <div className="px-2 py-6 text-center">
                         {!isCollapsed && (
                             <>
-                                <p className="text-white/70 text-xs">No sessions yet</p>
-                                <p className="text-white/50 text-[11px] mt-1">Start a new chat above</p>
+                                <p className="text-slate-500 text-xs font-semibold">No sessions yet</p>
+                                <p className="text-slate-400 text-[10px] mt-1 uppercase tracking-wider">Start a new chat</p>
                             </>
                         )}
                     </div>
                 ) : (
-                    <>
-                        {!isCollapsed && (
-                            <p className="px-3 py-1 mb-1 text-[10px] text-white/40 uppercase tracking-widest font-sans font-semibold">
-                                Channels
-                            </p>
-                        )}
-                        {sessions.map((session) => (
+                    sessions.map((session) => {
+                        const isActive = activeSessionId === session.id;
+                        return (
                             <button
                                 key={session.id}
                                 onClick={() => onSelectSession(session.id)}
-                                title={isCollapsed ? (session.title || 'Untitled Session') : ""}
-                                className={`w-full text-left rounded mb-0.5 transition-colors flex items-center ${isCollapsed ? 'justify-center py-2' : 'px-3 py-1.5'} ${activeSessionId === session.id
-                                        ? 'bg-white/10 text-white'
-                                        : 'text-white/60 hover:bg-white/5 hover:text-white/90 group'
-                                    }`}
+                                title={session.title || 'Untitled Session'}
+                                className={`w-full flex items-center ${isCollapsed ? 'justify-center p-3' : 'space-x-3 px-3 py-3'} rounded-lg font-semibold shadow-sm transition-colors mb-1 ${
+                                    isActive
+                                        ? 'bg-white text-primary'
+                                        : 'text-slate-600 hover:bg-slate-200/50 shadow-none'
+                                }`}
                             >
-                                {isCollapsed ? (
-                                    <span className="text-sm">#</span>
-                                ) : (
-                                    <div className="flex flex-col w-full min-w-0">
-                                        <div className="flex items-center justify-between gap-2 overflow-hidden">
-                                            <span className="text-sm font-medium truncate flex-1">
-                                                <span className="text-white/30 mr-1.5 font-normal">#</span>
-                                                {session.title || 'Untitled Session'}
-                                            </span>
-                                        </div>
-                                    </div>
+                                <span className={`material-symbols-outlined ${isActive ? 'text-primary' : 'text-slate-400'}`} data-icon="history">
+                                    history
+                                </span>
+                                {!isCollapsed && (
+                                    <span className="truncate text-sm font-inter tracking-tight flex-1 text-left">
+                                        {session.title || 'Untitled Session'}
+                                    </span>
                                 )}
                             </button>
-                        ))}
-                    </>
+                        )
+                    })
                 )}
-            </div>
 
-            {/* Logout */}
-            <div className={`px-3 py-3 border-t border-white/10 flex-shrink-0 ${isCollapsed ? 'flex justify-center' : ''}`}>
-                <button
+                {/* Static Links */}
+                {!isCollapsed && (
+                    <div className="mt-6 space-y-1 pt-4 border-t border-slate-200/50">
+                        <a className="flex items-center space-x-3 px-3 py-3 rounded-lg text-slate-600 hover:bg-slate-200/50 transition-colors" href="#">
+                            <span className="material-symbols-outlined text-slate-400" data-icon="archive">archive</span>
+                            <span className="truncate text-sm font-inter tracking-tight font-semibold">Archive</span>
+                        </a>
+                        <a className="flex items-center space-x-3 px-3 py-3 rounded-lg text-slate-600 hover:bg-slate-200/50 transition-colors" href="#">
+                            <span className="material-symbols-outlined text-slate-400" data-icon="folder_open">folder_open</span>
+                            <span className="truncate text-sm font-inter tracking-tight font-semibold">Collections</span>
+                        </a>
+                    </div>
+                )}
+            </nav>
+
+            {/* Footer Tabs */}
+            <div className={`p-4 bg-slate-100 space-y-1 mt-auto flex-shrink-0 ${isCollapsed ? 'px-2' : ''}`}>
+                <button 
                     onClick={onLogout}
-                    id="logout-button"
                     title={isCollapsed ? "Sign Out" : ""}
-                    className={`flex items-center gap-2 rounded text-white/60 hover:text-white hover:bg-white/5 transition-colors text-sm ${isCollapsed ? 'justify-center w-10 h-10 p-0' : 'w-full px-3 py-2'}`}
+                    className={`w-full flex items-center ${isCollapsed ? 'justify-center p-2' : 'space-x-3 px-3 py-2'} rounded-lg text-slate-600 hover:bg-slate-200/50 transition-colors`}
                 >
-                    <svg
-                        className="w-4 h-4 shrink-0"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                    >
-                        <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={1.5}
-                            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
-                        />
-                    </svg>
-                    {!isCollapsed && <span>Sign Out</span>}
+                    <span className="material-symbols-outlined text-sm" data-icon="logout">logout</span>
+                    {!isCollapsed && <span className="text-sm font-medium">Sign Out</span>}
                 </button>
             </div>
-        </div>
+        </aside>
     )
 }

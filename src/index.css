@@ -37,13 +37,11 @@
 
   ::-webkit-scrollbar-thumb {
     background-color: #d1d5db;
-    /* border-gray-300 */
     border-radius: 3px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
     background-color: #9ca3af;
-    /* border-gray-400 */
   }
 }
 
@@ -64,36 +62,14 @@
 
   .btn-secondary:hover {
     @apply bg-[#d1d5db];
-    /* slightly darker grey for hover */
   }
 
   .card {
-    @apply bg-white rounded-lg p-5 shadow-card border border-border transition-shadow hover:shadow-md;
+    @apply bg-white rounded-lg p-5 shadow-card border border-outline-variant/30 transition-shadow hover:shadow-md;
   }
 
   .input {
-    @apply border border-border rounded px-3 py-2 text-sm bg-white transition-all duration-200 focus:border-primary-blue focus:ring-1 focus:ring-primary-blue/30 focus:outline-none hover:border-gray-400;
-  }
-
-  .sidebar-item {
-    @apply flex items-center px-4 py-2 rounded transition-colors duration-200 cursor-pointer;
-  }
-
-  .sidebar-item-hover:hover {
-    @apply bg-sidebar-hover;
-  }
-
-  .sidebar-item-active {
-    @apply bg-sidebar-active border-l-[3px] border-primary-blue pl-[13px];
-    /* adjust padding to offset border */
-  }
-
-  .chat-bubble-user {
-    @apply bg-primary-blue/15 border border-primary-blue/25 text-text-primary rounded-2xl rounded-tr-sm px-4 py-3 text-sm leading-relaxed;
-  }
-
-  .chat-bubble-ai {
-    @apply bg-white border border-border rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-text-primary shadow-soft;
+    @apply border border-outline-variant/30 rounded px-3 py-2 text-sm bg-white transition-all duration-200 focus:border-primary-blue focus:ring-1 focus:ring-primary-blue/30 focus:outline-none hover:border-outline;
   }
 
   .sidebar-resizer {
@@ -106,14 +82,13 @@
   }
 
   .toast-success {
-    /* Using custom properties to override when needed or standard tailwind application */
     --background: rgb(204, 224, 200);
     --color: #000;
     @apply bg-[#cce0c8] text-black font-medium rounded;
   }
 
   .mat-mdc-dialog-container .mdc-dialog__surface {
-    @apply bg-white !important rounded-[10px] p-6 shadow-dialog;
+    @apply bg-white rounded-[10px] p-6 shadow-dialog !important;
   }
 }
 
@@ -123,7 +98,6 @@
       opacity: 0;
       transform: translateY(6px);
     }
-
     to {
       opacity: 1;
       transform: translateY(0);
@@ -132,5 +106,39 @@
 
   .animate-fade-in {
     animation: fade-in 0.2s ease-out both;
+  }
+
+  /* Stitch Globals */
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+  }
+  .glass-effect {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(16px);
+  }
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+  }
+  .primary-gradient {
+    background: linear-gradient(135deg, #5654a8 0%, #4a489b 100%);
+  }
+  .ghost-border {
+    outline: 1px solid rgba(169, 180, 185, 0.15);
+  }
+  .source-citation-card {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(8px);
+  }
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #e1e9ee;
+    border-radius: 10px;
   }
 }

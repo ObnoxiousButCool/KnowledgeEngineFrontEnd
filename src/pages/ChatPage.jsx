@@ -31,7 +31,7 @@ export default function ChatPage() {
     const [uploadedDoc, setUploadedDoc] = useState(null)
 
     // Sidebar
-    const [sidebarWidth, setSidebarWidth] = useState(260)
+    const [sidebarWidth, setSidebarWidth] = useState(288) // 72 * 4 = 288px matching w-72
     const [isCollapsed, setIsCollapsed] = useState(false)
     const isResizing = useRef(false)
 
@@ -122,7 +122,6 @@ export default function ChatPage() {
     }
 
     const handleContextApply = async (selectedContexts) => {
-        // Create a new session with the chosen contexts
         try {
             const title = "New Chat"
             const session = await api.createSession(auth.token, title, selectedContexts)
@@ -196,12 +195,10 @@ export default function ChatPage() {
             setSessions(prev => prev.map(s => s.id === activeSessionId ? { ...s, title: newTitle } : s))
         }
 
-        // Add user message
         const userMsg = { id: mkId(), role: 'user', content: text, timestamp: new Date().toISOString() }
         setMessages((prev) => [...prev, userMsg])
         setIsStreaming(true)
 
-        // Placeholder assistant message
         const assistantMsgId = mkId()
         setMessages((prev) => [
             ...prev,
@@ -282,7 +279,7 @@ export default function ChatPage() {
                 )
             )
         }
-    }, [activeSessionId, isStreaming, auth.token, toastError])
+    }, [activeSessionId, isStreaming, auth.token, toastError, messages])
 
     // ── Logout ─────────────────────────────────────────────────────────────
     const handleLogout = () => {
@@ -292,9 +289,9 @@ export default function ChatPage() {
 
     // ─────────────────────────────────────────────────────────────────────
     return (
-        <div className="flex h-screen bg-background overflow-hidden">
+        <div className="flex h-screen bg-surface overflow-hidden">
             {/* Sidebar */}
-            <div className={`relative flex-shrink-0 z-20 ${isResizing.current ? '' : 'transition-all duration-300'}`} style={{ width: isCollapsed ? 64 : sidebarWidth }}>
+            <div className={`relative flex-shrink-0 z-40 hidden md:flex ${isResizing.current ? '' : 'transition-all duration-300'}`} style={{ width: isCollapsed ? 80 : sidebarWidth }}>
                 <SessionSidebar
                     sessions={sessions}
                     activeSessionId={activeSessionId}
@@ -314,22 +311,18 @@ export default function ChatPage() {
             </div>
 
             {/* Main */}
-            <div className="flex flex-col flex-1 min-w-0">
-                {/* Top bar */}
-                <header className="flex-shrink-0 flex items-center justify-between px-6 py-3.5 border-b border-border bg-background">
-                    <div className="flex items-center gap-3 min-w-0">
-                        {showNewSession ? (
-                            <span className="text-text-secondary text-sm font-sans">New Chat</span>
-                        ) : (
-                            <ContextSelector
-                                activeContexts={activeContexts}
-                                onApply={handleSwitchContext}
-                                sessionId={activeSessionId}
-                                isNewSession={false}
-                            />
+            <main className="flex flex-col flex-1 h-full min-w-0 relative">
+                {/* TopNav */}
+                <header className="flex justify-between items-center px-8 w-full h-16 sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-outline-variant/10">
+                    <div className="flex items-center space-x-6">
+                        <span className="text-lg font-black text-primary tracking-tight">LexisArchitect</span>
+                        {auth?.is_admin && (
+                            <div className="hidden lg:flex items-center space-x-6">
+                                <a className="text-on-surface hover:text-primary font-inter text-sm tracking-wide uppercase font-semibold transition-all" href="/admin">Dashboard</a>
+                            </div>
                         )}
                     </div>
-                    <div className="flex items-center gap-2 flex-shrink-0">
+                    <div className="flex items-center space-x-4">
                         {activeSessionId && !showNewSession && (
                             <UploadButton
                                 sessionId={activeSessionId}
@@ -337,25 +330,39 @@ export default function ChatPage() {
                                 disabled={isStreaming}
                             />
                         )}
-                        <span className="text-text-secondary text-xs font-sans hidden sm:block">{auth.email}</span>
+                        <span className="text-on-surface-variant text-sm font-semibold hidden sm:block">{auth.email}</span>
+                        <button className="material-symbols-outlined text-outline hover:text-primary transition-colors">account_circle</button>
                     </div>
                 </header>
 
+                {/* Context Indicator Banner */}
+                {!showNewSession && activeSessionId && (
+                    <div className="bg-surface-container-low px-8 py-2 flex items-center justify-center space-x-4 border-b border-outline-variant/10 flex-wrap gap-y-2">
+                        <div className="flex items-center space-x-2">
+                            <span className="material-symbols-outlined text-[16px] text-primary">language</span>
+                            <span className="text-[10px] font-bold text-on-surface-variant uppercase tracking-[0.1em]">Active Context:</span>
+                        </div>
+                        <ContextSelector
+                            activeContexts={activeContexts}
+                            onApply={handleSwitchContext}
+                            sessionId={activeSessionId}
+                            isNewSession={false}
+                        />
+                    </div>
+                )}
+
                 {/* Body */}
-                <div className="flex-1 min-h-0">
+                <div className="flex-1 min-h-0 flex flex-col relative w-full">
                     {showNewSession ? (
                         /* New session context picker */
-                        <div className="flex items-center justify-center h-full px-4">
-                            <div className="w-full max-w-md card animate-fade-in">
-                                <div className="flex items-center gap-3 mb-6">
-                                    <div className="w-8 h-8 rounded-none bg-accent/15 border border-accent/30 flex items-center justify-center">
-                                        <span className="text-accent text-xs font-bold font-mono">KE</span>
-                                    </div>
-                                    <div>
-                                        <h2 className="text-primary text-sm font-semibold">New Chat Session</h2>
-                                        <p className="text-muted text-xs">Choose the legal contexts to query</p>
-                                    </div>
+                        <div className="flex-1 overflow-y-auto px-8 py-10 flex flex-col items-center justify-center bg-surface">
+                            <div className="w-full max-w-2xl bg-surface-container-lowest p-8 rounded-2xl shadow-sm border border-outline-variant/10 animate-fade-in text-center">
+                                <div className="w-16 h-16 mx-auto rounded-xl bg-primary-container text-primary flex items-center justify-center mb-6">
+                                    <span className="material-symbols-outlined text-[32px]">account_balance</span>
                                 </div>
+                                <h1 className="text-2xl font-bold tracking-tight text-on-surface mb-2">LexisArchitect Digital Curator</h1>
+                                <p className="text-on-surface-variant mb-8 text-sm">Select the jurisdictional context(s) for your legal inquiry to begin exploring the archive.</p>
+                                
                                 <ContextSelector
                                     activeContexts={[]}
                                     onApply={handleContextApply}
@@ -376,7 +383,7 @@ export default function ChatPage() {
                         />
                     )}
                 </div>
-            </div>
+            </main>
 
             {/* Toasts */}
             <ToastContainer toasts={toasts} dismiss={dismiss} />
